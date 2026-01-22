@@ -1,0 +1,168 @@
+1. Waga – wartość, określająca jak duży wpływ ma dane wejście na wynik neuronu. 
+2. Bias – wartość pozwalająca neuronowi przesunąć wynik w górę lub w dół, niezależnie 
+od wejść. 
+3. Neuron – łączy wejścia z wagami i dodaje bias 
+4. Sieć neuronowa składa się z wielu warstw, gdzie w każdej warstwie jest wiele 
+neuronów. Neurony w poszczególnych warstwach otrzymują te same dane wejściowe, 
+ale każdy z nich ma swój własny zestaw wag. 
+5. Tensor to obiekt, który można przedstawić jako tablicę. 
+6. Funkcje aktywacji to nieliniowe operacje stosowane w neuronach sieci neuronowych. 
+Umożliwiają sieci uczenie się nieliniowych – nieprzewidywalnych wzorców. Gdyby sieć 
+składała się wyłącznie z operacji liniowych, nie potrafiłaby nauczyć się złożonych 
+wzorców. Nie potrafiłaby np. rozpoznawać obrazu. 
+7. ReLU – umożliwia trenowanie głębokich sieci, tłumiąc wartości ujemnie, nie 
+zmieniając wartości dodatnich. 
+8. Softmax – przekształca surowe wyniki w rozkład prawdopodobieństwa, który można 
+interpretować jako „pewność” modelu co do przynależności danej próbki do klasy. 
+9. Funkcja straty (kosztu) – algorytm zamieniający błąd modelu na jedną liczbę. Im 
+mniejsza liczba tym lepiej działa sieć, ideałem jest 0. 
+10. Categorical cross-empty – jest z funkcji straty. Bardzo często wykorzystywana, gdy 
+ostatnia warstwa sieci ma softmax. Porównuje rozkład rzeczywisty z rozkładem 
+przewidywanym. 
+11. Algorytm wstecznej propagacji błędu (backpropagation) to inaczej standardowa 
+metoda wyznaczania jak zmienić wartości wag aby błąd predykcji był mniejszy.  
+12. Uczenie sieci zawsze składa się z dwóch logicznych faz: -propagacja w przód: dane wejściowe przechodzą przez kolejne warstwy sieci, w 
+każdej warstwie obliczana jest suma ważona oraz aktywacja neuronu. Na wyjściu 
+otrzymujemy predykcję. 
+Następuje obliczanie błędu (loss), porównujemy predykcję sieci z wartością 
+oczekiwaną, im mniejszy błąd tym lepiej. -propagacja w tył: informacja o błędzie jest cofana w sieci (od warstwy wyjściowej do 
+wejściowej), w tym etapie obliczane są pochodne błędu względem każdej wagi i 
+biasu. 
+Algorytm rozdziela odpowiedzialność za końcowy błąd na poszczególne parametry. 
+13. Po obliczeniu pochodnych stosowana jest metoda spadku gradientowego. 
+Aktualizacja wag następuje w kierunku przeciwnym niż ten wskazany przez gradient 
+błędu. 
+14. Wielkość kroku zależny od współczynnika uczenia się: -zbyt mały powoduje powolne uczenie się sieci -zbyt duży może powodować niestabilne uczenie się 
+15. Zanikający gradient – zjawisko w sieciach neuronowych, polegające na zbliżaniu się 
+wartości gradientów do 0, co może skutkować powolnym uczeniem się wczesnych 
+warstw sieci, lub całkowitym brakiem uczenia się. 
+16. Eksplodujący gradient – częste zjawisko w sieciach rekurencyjnych. Jeśli wartości 
+gradientu lub wagi są duże może to skutkować niekontrolowanym przyrostem 
+wartości wag i brakiem stabilności procesu uczenia. 
+17. Funkcje sigmoidalne: -mają pochodne bliskie zeru przy dużych wartościach wejściowych. -sprzyja zanikaniu gradientu 
+ReLU: -ma stałą pochodną równą 1, w przypadku dodatnich wartości wejściowych -sprzyja powstawaniu martwych neuronów -zmniejsza (ale nie zapobiega) ryzyko zanikania gradientu 
+18. Inicjalizacja – proces ustawiania początkowych wag i biasów (przed uczeniem). 
+Wyróżniamy np. Xavier dostosowany pod funkcję sigmoidalne i He dostosowaną pod 
+ReLU. 
+19. Normalizacja – inaczej skalowanie wartości. Przykład: mamy sieć z dwoma 
+wymiarami: wiek (0-100) i dochód (10000-100000). Sieć myśli, że dochód jest 
+ważniejszy ponieważ ma większe wartości. Normalizacja ma temu zapobiec, 
+przeskalowując wartości w taki sposób aby wiek i dochód były równoważne. 
+20. Regularyzacja – proces w trakcie uczenia, polega na dodaniu do funkcji straty kary za 
+zbyt duże wagi. Zapobiega overfittingowi 
+21. Standaryzacja – proces przed uczeniem, przeskalowanie danych. Zapobiega 
+przykładowi z wiekiem i dochodem. 
+22. Generalizacja – zdolność modelu do uczenia się na nowych/nieznanych danych. 
+
+
+Backpropagation (wsteczna propagacja błędu) – algorytm służący do określenia, jak zmienić 
+wagi i biasy, aby zmniejszyć błąd predykcji sieci. Algorytm działa w dwóch fazach: 
+Propagacja w przód – obliczana jest wartość błędu na wyjściu sieci poprzez 
+porównanie wyniku z wartością oczekiwaną. Następnie informacja o błędzie jest 
+propagowana wstecz, od warstwy wyjściowej do warstwy wejściowej. W tym etapie 
+algorytm określa, w jakim stopniu poszczególne wagi i biasy przyczyniły się do 
+wielkości błędu na wyjściu. 
+Bez tego algorytmu sieć nie miałaby informacji, które parametry zmienić i jak bardzo, co 
+uniemożliwiłoby proces uczenia. 
+
+
+
+Gradient descent – algorytm optymalizacji. Odpowiada za dobór wag i biasów, w taki sposób, 
+aby błąd modelu był jak najmniejszy. Po obliczeniu gradientów funkcji straty względem 
+poszczególnych parametrów (np. backpropagation), algorytm aktualizuje wagi i biasy w 
+kierunku przeciwnym do gradientu, czyli w kierunku najszybszego spadku błędu, dzięki czemu 
+każda kolejna iteracja powinna prowadzić do lepszych efektów. Istotnym elementem 
+algorytmu jest współczynnik uczenia się, który określa rozmiar aktualizacji wag. Zbyt mała 
+wartość współczynnika skutkuje powolnym uczeniem, natomiast zbyt duża prowadzi do 
+utraty stabilności modelu. 
+
+
+
+Dropout – algorytm regularyzacji, którego celem jest zapobieganie przeuczeniu się modelu. 
+Przeuczenie to sytuacja, w której model świetnie radzi na znanych danych treningowych, 
+natomiast na nowych danych (nieznanych) wyniki znacząco odbiegają od normy. Podczas 
+uczenia algorytm Dropout losowo wyłącza część neuronów danej sieci, przez co w każdej 
+iteracji sieć musi pracować w nieco innej konfiguracji. Zapobiega to przyzwyczajeniu się do 
+korzystania z konkretnych dla danego zbioru danych wejściowych schematów. Algorytm 
+dropout jest wykorzystywany tylko i wyłącznie w fazie treningu. Odpowiada za generalizacje 
+modelu. W etapie testowym lub predykcji wszystkie neurony są już aktywne. 
+
+
+
+ReLU – funkcja aktywacji, szczególnie stosowana w warstwach ukrytych. Jej głównym 
+zadaniem jest wprowadzenie nieliniowości do modelu, co umożliwia uczenie się złożonych 
+zależności danych. Działanie bardzo proste: wartości dodatnie przechodzą bez zmian, 
+natomiast wartości ujemne są zerowane. ReLU pozwala ograniczyć problem zanikającego 
+gradientu, ponieważ dla wartości dodatnich gradient nie zanika, co sprzyja uczeniu się 
+głębokich sieci neuronowych. Wadą z kolei jest problem występowania martwych neuronów.
+
+
+
+Softmax – to funkcja aktywacji najczęściej stosowana w ostatniej warstwie sieci neuronowej. 
+Jej rolą jest przekształcenie surowych danych wyjściowych w rozkład prawdopodobieństwa, 
+w którym suma wszystkich wartości wynosi 1. Dzięki niej wynik modelu możemy traktować 
+jako pewność przynależności danej próbki do danej klasy.  
+
+
+
+Standaryzacja i normalizacja służą do skalowania danych, jednak standaryzacja centruje dane 
+wokół zera i skaluje je względem odchylenia standardowego, natomiast normalizacja 
+przekształca dane do ustalonego zakresu wartości. Różnica jest w sposobie, nie w celu 
+Cel (ten sam) 
+• usunięcie wpływu skali, 
+• brak dominacji jednej cechy nad drugą. 
+Sposób (różny) 
+• normalizacja → ustala zakres (np. 0–1), 
+• standaryzacja → ustala statystyki (średnia 0, odchylenie 1). 
+
+
+Sigmoid i ReLU są funkcjami aktywacji stosowanymi do wprowadzania nieliniowości w sieci 
+neuronowej, przy czym ReLU jest preferowana w warstwach ukrytych ze względu na lepszy 
+przepływ gradientu, natomiast softmax służy do interpretowalnego wyjścia sieci w zadaniach 
+klasyfikacji wieloklasowej.
+
+
+Funkcja straty to element procesu uczenia sieci neuronowej, którego zadaniem jest 
+zmierzenie, jak bardzo predykcja modelu różni się od wartości oczekiwanej. Wynikiem 
+działania funkcji straty jest jedna liczba, która opisuje jakość działania modelu. 
+Im mniejsza wartość funkcji straty, tym lepiej sieć wykonuje zadanie. W idealnym przypadku 
+wartość ta wynosi 0, co oznacza brak błędu predykcji.
+
+
+Funkcja straty pełni kluczową rolę w procesie uczenia, ponieważ stanowi punkt odniesienia 
+dla algorytmów optymalizacji. Na jej podstawie obliczane są gradienty, które informują, w 
+jaki sposób należy zmienić wagi i biasy sieci, aby poprawić wyniki. 
+
+
+
+Co to jest regularyzacja L1 i L2 
+Regularyzacja to technika mająca na celu ograniczenie złożoności modelu i zapobieganie 
+overfittingowi poprzez dodanie kary do funkcji straty. 
+• L1 (Lasso) – kara jest proporcjonalna do sumy wartości bezwzględnych wag: 
+L1=λ∑i∣wi∣\text{L1} = \lambda \sum_i |w_i|L1=λi∑∣wi∣  
+• L2 (Ridge) – kara jest proporcjonalna do sumy kwadratów wag: 
+L2=λ∑iwi2\text{L2} = \lambda \sum_i w_i^2L2=λi∑wi2  
+Wartość λ (lambda) to współczynnik regularyzacji określający, jak silna ma być kara. 
+Jak działa w kontekście optymalizacji 
+Podczas uczenia sieci neuronowej funkcja straty zmienia się na „stratę regularizowaną”: 
+Strata całkowita=Funkcja straty+Regularyzacja (L1 lub L2)\text{Strata całkowita} = 
+\text{Funkcja straty} + \text{Regularyzacja (L1 lub 
+L2)}Strata całkowita=Funkcja straty+Regularyzacja (L1 lub L2)  
+L1: 
+L2: 
+• Gradient karze sieć proporcjonalnie do znaku wag (+1 lub -1), 
+• Prowadzi do rzadkich wag (część wag staje się dokładnie 0), 
+• W praktyce powoduje, że niektóre połączenia są „wyłączone”, co zmniejsza złożoność 
+modelu. 
+• Gradient karze sieć proporcjonalnie do wartości wagi (2*w), 
+• Zmniejsza wszystkie wagi równomiernie, 
+• Nie ustawia wag dokładnie na 0, ale ogranicza ich wartości, co sprawia, że model jest 
+mniej „agresywny”. 
+Efekt podczas aktualizacji wag 
+Dla standardowego spadku gradientu: 
+w:=w−η∂Straty∂ww := w - \eta \frac{\partial \text{Straty}}{\partial w}w:=w−η∂w∂Straty  
+Po dodaniu regularyzacji: 
+• L1: wagi są „ściągane” w stronę 0 w stałym tempie (soft thresholding). 
+• L2: wagi są „ściągane” w stronę 0 proporcjonalnie do swojej wartości 
+(multiplikatywnie). 
+  
